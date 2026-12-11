@@ -3178,9 +3178,11 @@ static u64 i40e_reg_test(struct net_device *netdev, u64 *data)
 {
 	struct i40e_netdev_priv *np = netdev_priv(netdev);
 	struct i40e_pf *pf = np->vsi->back;
+	i40e_status status;
 
 	netif_info(pf, hw, netdev, "register test\n");
-	*data = i40e_diag_reg_test(&pf->hw);
+	status = i40e_diag_reg_test(&pf->hw);
+	*data = !!status;
 
 	return *data;
 }
@@ -3189,9 +3191,11 @@ static u64 i40e_eeprom_test(struct net_device *netdev, u64 *data)
 {
 	struct i40e_netdev_priv *np = netdev_priv(netdev);
 	struct i40e_pf *pf = np->vsi->back;
+	i40e_status status;
 
 	netif_info(pf, hw, netdev, "eeprom test\n");
-	*data = i40e_diag_eeprom_test(&pf->hw);
+	status = i40e_diag_eeprom_test(&pf->hw);
+	*data = !!status;
 
 	/* forcebly clear the NVM Update state machine */
 	pf->hw.nvmupd_state = I40E_NVMUPD_STATE_INIT;
@@ -4707,6 +4711,54 @@ static int i40e_set_rss_hash_opt(struct i40e_pf *pf, struct ethtool_rxnfc *nfc)
 
 	return 0;
 }
+
+#ifdef HAVE_ETHTOOL_RXFH_FIELDS
+/**
+ * i40e_get_rxfh_fields - get header fields used for flow hashing
+ * @netdev: network interface device structure
+ * @fields: ethtool rxfh fields to populate
+ *
+ * Newer kernels route ETHTOOL_GRXFH through this op instead of get_rxnfc.
+ **/
+static int
+i40e_get_rxfh_fields(struct net_device *netdev,
+		     struct ethtool_rxfh_fields *fields)
+{
+	struct i40e_netdev_priv *np = netdev_priv(netdev);
+	struct ethtool_rxnfc nfc = { .flow_type = fields->flow_type };
+	int err;
+
+	err = i40e_get_rss_hash_opts(np->vsi->back, &nfc);
+	if (err)
+		return err;
+
+	fields->data = nfc.data;
+
+	return 0;
+}
+
+/**
+ * i40e_set_rxfh_fields - set header fields used for flow hashing
+ * @netdev: network interface device structure
+ * @fields: ethtool rxfh fields to configure
+ * @extack: netlink extended ACK, unused
+ *
+ * Newer kernels route ETHTOOL_SRXFH through this op instead of set_rxnfc.
+ **/
+static int
+i40e_set_rxfh_fields(struct net_device *netdev,
+		     const struct ethtool_rxfh_fields *fields,
+		     struct netlink_ext_ack __always_unused *extack)
+{
+	struct i40e_netdev_priv *np = netdev_priv(netdev);
+	struct ethtool_rxnfc nfc = {
+		.flow_type = fields->flow_type,
+		.data = fields->data,
+	};
+
+	return i40e_set_rss_hash_opt(np->vsi->back, &nfc);
+}
+#endif /* HAVE_ETHTOOL_RXFH_FIELDS */
 
 /**
  * i40e_get_cloud_ip_field - Identify the IP cloud filter flag
@@ -7560,6 +7612,10 @@ static const struct ethtool_ops i40e_ethtool_ops = {
 #ifdef HAVE_ETHTOOL_GET_RX_RING_COUNT
 	.get_rx_ring_count	= i40e_get_rx_ring_count,
 #endif /* HAVE_ETHTOOL_GET_RX_RING_COUNT */
+#ifdef HAVE_ETHTOOL_RXFH_FIELDS
+	.get_rxfh_fields	= i40e_get_rxfh_fields,
+	.set_rxfh_fields	= i40e_set_rxfh_fields,
+#endif /* HAVE_ETHTOOL_RXFH_FIELDS */
 #endif /* ETHTOOL_GRSSH && ETHTOOL_SRSSH */
 #ifdef ETHTOOL_SCHANNELS
 	.get_channels		= i40e_get_channels,

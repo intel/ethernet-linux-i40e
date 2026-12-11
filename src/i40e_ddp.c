@@ -204,8 +204,8 @@ static bool i40e_ddp_is_pkg_hdr_valid(struct net_device *netdev,
 				      size_t size_huge)
 {
 	u32 size = 0xFFFFFFFFU & size_huge;
+	u32 segment, segment_max;
 	u32 pkg_hdr_size;
-	u32 segment;
 
 	if (!pkg_hdr)
 		return false;
@@ -227,12 +227,21 @@ static bool i40e_ddp_is_pkg_hdr_valid(struct net_device *netdev,
 		return false;
 	}
 
+	if (pkg_hdr->segment_count + 2U >
+	    (size - sizeof(struct i40e_package_header)) / sizeof(u32)) {
+		netdev_err(netdev, "Invalid DDP profile - too many segments");
+		return false;
+	}
+
 	pkg_hdr_size = sizeof(u32) * (pkg_hdr->segment_count + 2U);
 	if (size < pkg_hdr_size) {
 		netdev_err(netdev, "Invalid DDP profile - too many segments");
 		return false;
 	}
-	for (segment = 0; segment < pkg_hdr->segment_count; ++segment) {
+	segment_max = (size - sizeof(struct i40e_package_header)) /
+		      sizeof(u32);
+	for (segment = 0; segment < pkg_hdr->segment_count &&
+	     segment < segment_max; ++segment) {
 		u32 offset = pkg_hdr->segment_offset[segment];
 
 		if (0xFU & offset) {

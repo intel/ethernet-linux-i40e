@@ -1135,9 +1135,13 @@ static bool i40e_clean_tx_irq(struct i40e_vsi *vsi,
 static void i40e_enable_wb_on_itr(struct i40e_vsi *vsi,
 				  struct i40e_q_vector *q_vector)
 {
-	u16 flags = q_vector->tx.ring[0].flags;
+	u16 flags;
 	u32 val;
 
+	if (!q_vector->tx.ring)
+		return;
+
+	flags = q_vector->tx.ring[0].flags;
 	if (!(flags & I40E_TXR_FLAGS_WB_ON_ITR))
 		return;
 
@@ -3354,7 +3358,7 @@ int i40e_napi_poll(struct napi_struct *napi, int budget)
 		}
 #endif /* HAVE_IRQ_AFFINITY_NOTIFY */
 tx_only:
-		if (arm_wb) {
+		if (arm_wb && q_vector->tx.ring) {
 			q_vector->tx.ring[0].tx_stats.tx_force_wb++;
 			i40e_enable_wb_on_itr(vsi, q_vector);
 		}

@@ -27,7 +27,7 @@ level margin: \\n[rst2man-indent\\n[rst2man-indent-level]]
 .\" new: \\n[rst2man-indent\\n[rst2man-indent-level]]
 .in \\n[rst2man-indent\\n[rst2man-indent-level]]u
 ..
-.TH "I40E" "7" "September 25, 2026" "" "Linux i40e README"
+.TH "I40E" "7" "November 24, 2026" "" "Linux i40e README"
 .SH NAME
 i40e \- i40e Linux* Base Driver for the Intel(R) Ethernet 700 Series
 .SS Contents
@@ -110,7 +110,7 @@ Auto\-media detect
 .sp
 See the \(dqIntel(R) Ethernet Adapters and Devices User Guide\(dq for additional
 information on features. It is available on the Intel website at
-\fI\%https://cdrdv2.intel.com/v1/dl/getContent/705831\fP\&.
+\X'tty: link https://cdrdv2.intel.com/v1/dl/getContent/705831'\fI\%https://cdrdv2.intel.com/v1/dl/getContent/705831\fP\X'tty: link'\&.
 .SH IDENTIFYING YOUR ADAPTER
 .sp
 This driver is compatible with devices based on the following:
@@ -134,11 +134,11 @@ device and that you are using the newest drivers.
 .sp
 For information on how to identify your adapter, and for the latest NVM/FW
 images and Intel network drivers, refer to the Intel Support website at
-\fI\%https://www.intel.com/support\fP\&.
+\X'tty: link https://www.intel.com/support'\fI\%https://www.intel.com/support\fP\X'tty: link'\&.
 .SS SFP+ and QSFP+ Devices
 .sp
 For information about supported media, refer to this document:
-\fI\%http://www.intel.com/content/dam/www/public/us/en/documents/release\-notes/xl710\-ethernet\-controller\-feature\-matrix.pdf\fP
+\X'tty: link http://www.intel.com/content/dam/www/public/us/en/documents/release-notes/xl710-ethernet-controller-feature-matrix.pdf'\fI\%http://www.intel.com/content/dam/www/public/us/en/documents/release\-notes/xl710\-ethernet\-controller\-feature\-matrix.pdf\fP\X'tty: link'
 .sp
 \fBNOTE:\fP
 .INDENT 0.0
@@ -178,11 +178,9 @@ For example, to force link up on VF 0 bound to PF eth0:
 .INDENT 0.0
 .INDENT 3.5
 .sp
-.nf
-.ft C
+.EX
 ip link set eth0 vf 0 state enable
-.ft P
-.fi
+.EE
 .UNINDENT
 .UNINDENT
 .sp
@@ -233,11 +231,9 @@ driver tar file:
 .INDENT 3.0
 .INDENT 3.5
 .sp
-.nf
-.ft C
+.EX
 tar zxf i40e\-<x.x.x>.tar.gz
-.ft P
-.fi
+.EE
 .UNINDENT
 .UNINDENT
 .IP 3. 3
@@ -246,11 +242,9 @@ for the driver tar:
 .INDENT 3.0
 .INDENT 3.5
 .sp
-.nf
-.ft C
+.EX
 cd i40e\-<x.x.x>/src/
-.ft P
-.fi
+.EE
 .UNINDENT
 .UNINDENT
 .IP 4. 3
@@ -258,11 +252,9 @@ Compile the driver module:
 .INDENT 3.0
 .INDENT 3.5
 .sp
-.nf
-.ft C
+.EX
 make install
-.ft P
-.fi
+.EE
 .UNINDENT
 .UNINDENT
 .sp
@@ -270,11 +262,9 @@ The binary will be installed as:
 .INDENT 3.0
 .INDENT 3.5
 .sp
-.nf
-.ft C
+.EX
 /lib/modules/<KERNEL VER>/updates/drivers/net/ethernet/intel/i40e/i40e.ko
-.ft P
-.fi
+.EE
 .UNINDENT
 .UNINDENT
 .sp
@@ -289,11 +279,9 @@ To gather and display additional statistics, use the
 .INDENT 0.0
 .INDENT 3.5
 .sp
-.nf
-.ft C
+.EX
 make CFLAGS_EXTRA=\-DI40E_ADD_PROBES
-.ft P
-.fi
+.EE
 .UNINDENT
 .UNINDENT
 .sp
@@ -319,12 +307,10 @@ To check the version of the driver and then load it:
 .INDENT 3.0
 .INDENT 3.5
 .sp
-.nf
-.ft C
+.EX
 modinfo i40e
 modprobe i40e [parameter=port1_value,port2_value]
-.ft P
-.fi
+.EE
 .UNINDENT
 .UNINDENT
 .sp
@@ -333,11 +319,9 @@ kernel before loading the new module:
 .INDENT 3.0
 .INDENT 3.5
 .sp
-.nf
-.ft C
+.EX
 rmmod i40e; modprobe i40e
-.ft P
-.fi
+.EE
 .UNINDENT
 .UNINDENT
 .IP 6. 3
@@ -347,11 +331,9 @@ modprobe:
 .INDENT 3.0
 .INDENT 3.5
 .sp
-.nf
-.ft C
+.EX
 ip address add <IP_address>/<netmask bits> dev <ethX>
-.ft P
-.fi
+.EE
 .UNINDENT
 .UNINDENT
 .IP 7. 3
@@ -361,11 +343,9 @@ that is being tested:
 .INDENT 3.0
 .INDENT 3.5
 .sp
-.nf
-.ft C
+.EX
 ping <IP_address>
-.ft P
-.fi
+.EE
 .UNINDENT
 .UNINDENT
 .UNINDENT
@@ -382,11 +362,9 @@ For Red Hat distributions:
 .INDENT 0.0
 .INDENT 3.5
 .sp
-.nf
-.ft C
+.EX
 dracut \-\-force
-.ft P
-.fi
+.EE
 .UNINDENT
 .UNINDENT
 .sp
@@ -394,11 +372,9 @@ For Ubuntu:
 .INDENT 0.0
 .INDENT 3.5
 .sp
-.nf
-.ft C
+.EX
 update\-initramfs \-u
-.ft P
-.fi
+.EE
 .UNINDENT
 .UNINDENT
 .UNINDENT
@@ -418,11 +394,9 @@ driver tar file:
 .INDENT 3.0
 .INDENT 3.5
 .sp
-.nf
-.ft C
+.EX
 rpmbuild \-tb i40e\-<x.x.x>.tar.gz
-.ft P
-.fi
+.EE
 .UNINDENT
 .UNINDENT
 .sp
@@ -441,11 +415,9 @@ following commands, where \fB<RPM>\fP is the location of the RPM file:
 .INDENT 3.0
 .INDENT 3.5
 .sp
-.nf
-.ft C
+.EX
 rpm \-Uvh <RPM>
-.ft P
-.fi
+.EE
 .UNINDENT
 .UNINDENT
 .sp
@@ -453,11 +425,9 @@ or:
 .INDENT 3.0
 .INDENT 3.5
 .sp
-.nf
-.ft C
+.EX
 dnf/yum localinstall <RPM>
-.ft P
-.fi
+.EE
 .UNINDENT
 .UNINDENT
 .IP 3. 3
@@ -466,11 +436,9 @@ bus, you must also install the auxiliary RPM:
 .INDENT 3.0
 .INDENT 3.5
 .sp
-.nf
-.ft C
+.EX
 rpm \-Uvh <i40e RPM> <auxiliary RPM>
-.ft P
-.fi
+.EE
 .UNINDENT
 .UNINDENT
 .sp
@@ -478,11 +446,9 @@ or:
 .INDENT 3.0
 .INDENT 3.5
 .sp
-.nf
-.ft C
+.EX
 dnf/yum localinstall <i40e RPM> <auxiliary RPM>
-.ft P
-.fi
+.EE
 .UNINDENT
 .UNINDENT
 .sp
@@ -495,11 +461,9 @@ to missing kernel\-devel headers. To workaround this issue, specify
 .INDENT 0.0
 .INDENT 3.5
 .sp
-.nf
-.ft C
+.EX
 rpm \-Uvh auxiliary\-1.0.0\-1.x86_64.rpm \-\-excludepath=/lib/modules/3.10.0\-957.el7.x86_64/source/include/linux/auxiliary_bus.h
-.ft P
-.fi
+.EE
 .UNINDENT
 .UNINDENT
 .UNINDENT
@@ -529,11 +493,9 @@ line with the following syntax:
 .INDENT 0.0
 .INDENT 3.5
 .sp
-.nf
-.ft C
+.EX
 modprobe i40e [<option>=<VAL1>]
-.ft P
-.fi
+.EE
 .UNINDENT
 .UNINDENT
 .sp
@@ -543,11 +505,9 @@ For example:
 .INDENT 0.0
 .INDENT 3.5
 .sp
-.nf
-.ft C
+.EX
 modprobe i40e max_vfs=7
-.ft P
-.fi
+.EE
 .UNINDENT
 .UNINDENT
 .INDENT 0.0
@@ -589,11 +549,9 @@ For example, you can create 4 VFs as follows:
 .INDENT 0.0
 .INDENT 3.5
 .sp
-.nf
-.ft C
+.EX
 echo 4 > /sys/class/net/<ethX>/device/sriov_numvfs
-.ft P
-.fi
+.EE
 .UNINDENT
 .UNINDENT
 .sp
@@ -601,11 +559,9 @@ To disable VFs, write 0 to the same file:
 .INDENT 0.0
 .INDENT 3.5
 .sp
-.nf
-.ft C
+.EX
 echo 0 > /sys/class/net/<ethX>/device/sriov_numvfs
-.ft P
-.fi
+.EE
 .UNINDENT
 .UNINDENT
 .sp
@@ -617,11 +573,9 @@ port:
 .INDENT 0.0
 .INDENT 3.5
 .sp
-.nf
-.ft C
+.EX
 modprobe i40e max_vfs=4
-.ft P
-.fi
+.EE
 .UNINDENT
 .UNINDENT
 .sp
@@ -629,11 +583,9 @@ The following will spawn 2 VFs on the first port and 4 VFs on the second port:
 .INDENT 0.0
 .INDENT 3.5
 .sp
-.nf
-.ft C
+.EX
 modprobe i40e max_vfs=2,4
-.ft P
-.fi
+.EE
 .UNINDENT
 .UNINDENT
 .sp
@@ -667,13 +619,11 @@ before the new VLAN filter is added. For example:
 .INDENT 0.0
 .INDENT 3.5
 .sp
-.nf
-.ft C
+.EX
 ip link set eth0 vf 0 vlan 100      // set vlan 100 for VF 0
 ip link set eth0 vf 0 vlan 0        // Delete vlan 100
 ip link set eth0 vf 0 vlan 200      // set a new vlan 200 for VF 0
-.ft P
-.fi
+.EE
 .UNINDENT
 .UNINDENT
 .UNINDENT
@@ -684,7 +634,7 @@ ip link set eth0 vf 0 vlan 200      // set a new vlan 200 for VF 0
 The driver utilizes the ethtool interface for driver configuration and
 diagnostics, as well as displaying statistical information. The latest ethtool
 version is required for this functionality. Download it at:
-\fI\%https://kernel.org/pub/software/network/ethtool/\fP
+\X'tty: link https://kernel.org/pub/software/network/ethtool/'\fI\%https://kernel.org/pub/software/network/ethtool/\fP\X'tty: link'
 .SS Viewing Link Messages
 .sp
 Link messages will not be displayed to the console if the distribution is
@@ -693,11 +643,9 @@ your console, set dmesg to eight by entering the following:
 .INDENT 0.0
 .INDENT 3.5
 .sp
-.nf
-.ft C
+.EX
 dmesg \-n 8
-.ft P
-.fi
+.EE
 .UNINDENT
 .UNINDENT
 .sp
@@ -724,11 +672,9 @@ Use the following command to display the statistics for all VFs on the PF:
 .INDENT 0.0
 .INDENT 3.5
 .sp
-.nf
-.ft C
+.EX
 ethtool \-S <ethX>
-.ft P
-.fi
+.EE
 .UNINDENT
 .UNINDENT
 .sp
@@ -749,11 +695,9 @@ the following naming convention:
 .INDENT 0.0
 .INDENT 3.5
 .sp
-.nf
-.ft C
+.EX
 vf<XXX>.<statistic name>
-.ft P
-.fi
+.EE
 .UNINDENT
 .UNINDENT
 .sp
@@ -771,8 +715,7 @@ For example:
 .INDENT 0.0
 .INDENT 3.5
 .sp
-.nf
-.ft C
+.EX
 vf008.rx_bytes: 0
 vf008.rx_unicast: 0
 vf008.rx_multicast: 0
@@ -785,8 +728,7 @@ vf008.tx_multicast: 0
 vf008.tx_broadcast: 0
 vf008.tx_discards: 0
 vf008.tx_errors: 0
-.ft P
-.fi
+.EE
 .UNINDENT
 .UNINDENT
 .SS Configuring VLAN Tagging on SR\-IOV Enabled Adapter Ports
@@ -799,11 +741,9 @@ VLAN\(dq mode).
 .INDENT 0.0
 .INDENT 3.5
 .sp
-.nf
-.ft C
+.EX
 ip link set dev <ethX> vf <id> vlan <vlan id>
-.ft P
-.fi
+.EE
 .UNINDENT
 .UNINDENT
 .sp
@@ -811,11 +751,9 @@ For example, the following will configure PF eth0 and the first VF on VLAN 10:
 .INDENT 0.0
 .INDENT 3.5
 .sp
-.nf
-.ft C
+.EX
 ip link set dev eth0 vf 0 vlan 10
-.ft P
-.fi
+.EE
 .UNINDENT
 .UNINDENT
 .SS Setting the MAC Address for a VF
@@ -824,11 +762,9 @@ To change the MAC address for the specified VF:
 .INDENT 0.0
 .INDENT 3.5
 .sp
-.nf
-.ft C
+.EX
 ip link set <ethX> vf 0 mac <address>
-.ft P
-.fi
+.EE
 .UNINDENT
 .UNINDENT
 .sp
@@ -836,11 +772,9 @@ For example:
 .INDENT 0.0
 .INDENT 3.5
 .sp
-.nf
-.ft C
+.EX
 ip link set <ethX> vf 0 mac 00:01:02:03:04:05
-.ft P
-.fi
+.EE
 .UNINDENT
 .UNINDENT
 .sp
@@ -866,11 +800,9 @@ Hypervisor:
 .INDENT 0.0
 .INDENT 3.5
 .sp
-.nf
-.ft C
+.EX
 ip link set dev <ethX> vf 1 trust [on|off]
-.ft P
-.fi
+.EE
 .UNINDENT
 .UNINDENT
 .sp
@@ -893,11 +825,9 @@ in the VM:
 .INDENT 2.0
 .INDENT 3.5
 .sp
-.nf
-.ft C
+.EX
 ip link set <ethX> promisc on
-.ft P
-.fi
+.EE
 .UNINDENT
 .UNINDENT
 .IP \(bu 2
@@ -905,11 +835,9 @@ For promiscuous multicast:
 .INDENT 2.0
 .INDENT 3.5
 .sp
-.nf
-.ft C
+.EX
 ip link set <ethX> allmulticast on
-.ft P
-.fi
+.EE
 .UNINDENT
 .UNINDENT
 .UNINDENT
@@ -924,11 +852,9 @@ see all ingress traffic, use the following command:
 .INDENT 0.0
 .INDENT 3.5
 .sp
-.nf
-.ft C
+.EX
 ethtool \-\-set\-priv\-flags <ethX> vf\-true\-promisc\-support on
-.ft P
-.fi
+.EE
 .UNINDENT
 .UNINDENT
 .UNINDENT
@@ -946,11 +872,9 @@ Next, add a VLAN interface on the VF interface. For example:
 .INDENT 0.0
 .INDENT 3.5
 .sp
-.nf
-.ft C
+.EX
 ip link add link eth2 name eth2.100 type vlan id 100
-.ft P
-.fi
+.EE
 .UNINDENT
 .UNINDENT
 .sp
@@ -966,11 +890,9 @@ For example, to set a Tx rate limit of 1000Mbps for VF 0:
 .INDENT 0.0
 .INDENT 3.5
 .sp
-.nf
-.ft C
+.EX
 ip link set eth0 vf 0 rate 1000
-.ft P
-.fi
+.EE
 .UNINDENT
 .UNINDENT
 .SS Malicious Driver Detection (MDD) for VFs
@@ -998,11 +920,9 @@ To enable or disable automatic VF resets, use the following command:
 .INDENT 0.0
 .INDENT 3.5
 .sp
-.nf
-.ft C
+.EX
 ethtool \-\-set\-priv\-flags <ethX> mdd\-auto\-reset\-vf on|off
-.ft P
-.fi
+.EE
 .UNINDENT
 .UNINDENT
 .SS MAC and VLAN Anti\-Spoofing Feature for VFs
@@ -1014,11 +934,9 @@ To disable this feature for a specific VF:
 .INDENT 0.0
 .INDENT 3.5
 .sp
-.nf
-.ft C
+.EX
 ip link set <ethX> vf <vf id> spoofchk {off|on}
-.ft P
-.fi
+.EE
 .UNINDENT
 .UNINDENT
 .SS VLAN Pruning
@@ -1055,11 +973,9 @@ On the PF, use the following command:
 .INDENT 3.0
 .INDENT 3.5
 .sp
-.nf
-.ft C
+.EX
 ethtool \-\-set\-priv\-flags <ethX> vf\-vlan\-pruning on|off
-.ft P
-.fi
+.EE
 .UNINDENT
 .UNINDENT
 .sp
@@ -1155,11 +1071,9 @@ view the current setting:
 .INDENT 0.0
 .INDENT 3.5
 .sp
-.nf
-.ft C
+.EX
 ethtool \-\-show\-priv\-flags <ethX>
-.ft P
-.fi
+.EE
 .UNINDENT
 .UNINDENT
 .sp
@@ -1167,11 +1081,9 @@ To change the setting:
 .INDENT 0.0
 .INDENT 3.5
 .sp
-.nf
-.ft C
+.EX
 ethtool \-\-set\-priv\-flags <ethX> flow\-director\-atr [off|on]
-.ft P
-.fi
+.EE
 .UNINDENT
 .UNINDENT
 .sp
@@ -1186,11 +1098,9 @@ or disable the Intel Ethernet Flow Director and these filters:
 .INDENT 0.0
 .INDENT 3.5
 .sp
-.nf
-.ft C
+.EX
 ethtool \-K <ethX> ntuple <off|on>
-.ft P
-.fi
+.EE
 .UNINDENT
 .UNINDENT
 .sp
@@ -1207,11 +1117,9 @@ To display all of the active filters:
 .INDENT 0.0
 .INDENT 3.5
 .sp
-.nf
-.ft C
+.EX
 ethtool \-u <ethX>
-.ft P
-.fi
+.EE
 .UNINDENT
 .UNINDENT
 .sp
@@ -1219,13 +1127,11 @@ To add a new filter:
 .INDENT 0.0
 .INDENT 3.5
 .sp
-.nf
-.ft C
+.EX
 ethtool \-U <ethX> flow\-type <type> src\-ip <ip> [m <ip_mask>] dst\-ip <ip>
 [m <ip_mask>] src\-port <port> [m <port_mask>] dst\-port <port> [m <port_mask>]
 action <queue>
-.ft P
-.fi
+.EE
 .UNINDENT
 .UNINDENT
 .sp
@@ -1263,11 +1169,9 @@ To delete a filter:
 .INDENT 0.0
 .INDENT 3.5
 .sp
-.nf
-.ft C
+.EX
 ethtool \-U <ethX> delete <N>
-.ft P
-.fi
+.EE
 .UNINDENT
 .UNINDENT
 .sp
@@ -1280,12 +1184,10 @@ To add a filter that directs packet to queue 2:
 .INDENT 0.0
 .INDENT 3.5
 .sp
-.nf
-.ft C
+.EX
 ethtool \-U <ethX> flow\-type tcp4 src\-ip 192.168.10.1 dst\-ip \e
 192.168.10.2 src\-port 2000 dst\-port 2001 action 2 [loc 1]
-.ft P
-.fi
+.EE
 .UNINDENT
 .UNINDENT
 .sp
@@ -1293,12 +1195,10 @@ To set a filter using only the source and destination IP address:
 .INDENT 0.0
 .INDENT 3.5
 .sp
-.nf
-.ft C
+.EX
 ethtool \-U <ethX> flow\-type tcp4 src\-ip 192.168.10.1 dst\-ip \e
 192.168.10.2 action 2 [loc 1]
-.ft P
-.fi
+.EE
 .UNINDENT
 .UNINDENT
 .sp
@@ -1306,12 +1206,10 @@ To set a filter based on a user\-defined pattern and offset:
 .INDENT 0.0
 .INDENT 3.5
 .sp
-.nf
-.ft C
+.EX
 ethtool \-U <ethX> flow\-type tcp4 src\-ip 192.168.10.1 dst\-ip \e
 192.168.10.2 user\-def 0x4FFFF action 2 [loc 1]
-.ft P
-.fi
+.EE
 .UNINDENT
 .UNINDENT
 .sp
@@ -1323,12 +1221,10 @@ port 80, and then send it to queue 7:
 .INDENT 0.0
 .INDENT 3.5
 .sp
-.nf
-.ft C
+.EX
 ethtool \-U enp130s0 flow\-type tcp4 src\-ip 192.168.0.1 dst\-ip 192.168.0.5 \e
 src\-port 5300 dst\-port 80 action 7
-.ft P
-.fi
+.EE
 .UNINDENT
 .UNINDENT
 .sp
@@ -1336,12 +1232,10 @@ To add a TCPv4 filter with a partial mask for a source IP:
 .INDENT 0.0
 .INDENT 3.5
 .sp
-.nf
-.ft C
+.EX
 ethtool \-U <ethX> flow\-type tcp4 src\-ip 192.168.0.0 m 0.255.255.255 \e
 dst\-ip 192.168.5.12 src\-port 12600 dst\-port 31 action 12
-.ft P
-.fi
+.EE
 .UNINDENT
 .UNINDENT
 .sp
@@ -1353,12 +1247,10 @@ input set. For example, issuing the following two commands is acceptable:
 .INDENT 0.0
 .INDENT 3.5
 .sp
-.nf
-.ft C
+.EX
 ethtool \-U enp130s0 flow\-type ip4 src\-ip 192.168.0.1 src\-port 5300 action 7
 ethtool \-U enp130s0 flow\-type ip4 src\-ip 192.168.0.5 src\-port 55 action 10
-.ft P
-.fi
+.EE
 .UNINDENT
 .UNINDENT
 .sp
@@ -1367,12 +1259,10 @@ specifies \fBsrc\-ip\fP and the second specifies \fBdst\-ip\fP:
 .INDENT 0.0
 .INDENT 3.5
 .sp
-.nf
-.ft C
+.EX
 ethtool \-U enp130s0 flow\-type ip4 src\-ip 192.168.0.1 src\-port 5300 action 7
 ethtool \-U enp130s0 flow\-type ip4 dst\-ip 192.168.0.5 src\-port 55 action 10
-.ft P
-.fi
+.EE
 .UNINDENT
 .UNINDENT
 .sp
@@ -1394,12 +1284,10 @@ that 0 is the PF, so the VF identifier is offset by 1. For example:
 .INDENT 0.0
 .INDENT 3.5
 .sp
-.nf
-.ft C
+.EX
 ethtool \-U <ethX> flow\-type tcp4 src\-ip 192.168.10.1 dst\-ip \e
 192.168.10.2 src\-port 2000 dst\-port 2001 action 0x800000002 [loc 1]
-.ft P
-.fi
+.EE
 .UNINDENT
 .UNINDENT
 .sp
@@ -1413,12 +1301,10 @@ equivalent to the above example:
 .INDENT 0.0
 .INDENT 3.5
 .sp
-.nf
-.ft C
+.EX
 ethtool \-U <ethX> flow\-type tcp4 src\-ip 192.168.10.1 dst\-ip \e
 192.168.10.2 src\-port 2000 dst\-port 2001 vf 7 queue 2 [loc 1]
-.ft P
-.fi
+.EE
 .UNINDENT
 .UNINDENT
 .sp
@@ -1432,15 +1318,13 @@ command in the following way:
 .INDENT 0.0
 .INDENT 3.5
 .sp
-.nf
-.ft C
+.EX
 +\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-+\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-+
 | 31    28    24    20    16 | 15    12    8    4    0  |
 +\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-+\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-+
 | offset into packet payload | 2 bytes of flexible data |
 +\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-+\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-+
-.ft P
-.fi
+.EE
 .UNINDENT
 .UNINDENT
 .sp
@@ -1448,11 +1332,9 @@ For example:
 .INDENT 0.0
 .INDENT 3.5
 .sp
-.nf
-.ft C
+.EX
 \&... user\-def 0x4FFFF ...
-.ft P
-.fi
+.EE
 .UNINDENT
 .UNINDENT
 .sp
@@ -1462,11 +1344,9 @@ beginning of the packet. Thus:
 .INDENT 0.0
 .INDENT 3.5
 .sp
-.nf
-.ft C
+.EX
 flow\-type tcp4 ... user\-def 0x8BEAF ...
-.ft P
-.fi
+.EE
 .UNINDENT
 .UNINDENT
 .sp
@@ -1602,12 +1482,10 @@ No user\-def specified or highest bit (bit 63) is 0. For example:
 .INDENT 2.0
 .INDENT 3.5
 .sp
-.nf
-.ft C
+.EX
 # ethtool \-U enp130s0 flow\-type ip4 src\-ip 192.168.0.1 dst\-ip 192.168.0.109
 action 6 loc <N>
-.ft P
-.fi
+.EE
 .UNINDENT
 .UNINDENT
 .UNINDENT
@@ -1625,12 +1503,10 @@ For example, to redirect traffic coming from 192.168.42.13 with destination
 .INDENT 2.0
 .INDENT 3.5
 .sp
-.nf
-.ft C
+.EX
 ethtool \-U enp130s0 flow\-type ip4 src\-ip 192.168.42.13 dst\-ip 192.168.42.33
 user\-def 0x8000000000000000 action 0x200000000 loc 3
-.ft P
-.fi
+.EE
 .UNINDENT
 .UNINDENT
 .UNINDENT
@@ -1666,13 +1542,11 @@ outer MAC address 8b:9d:ed:6a:ce:43 and inner MAC address
 .INDENT 2.0
 .INDENT 3.5
 .sp
-.nf
-.ft C
+.EX
 ethtool \-U enp130s0 flow\-type ether dst 8b:9d:ed:6a:ce:43 \e
 src 1d:44:9d:54:da:de user\-def 0x8000000000000022 loc 38 \e
 action 0x200000000
-.ft P
-.fi
+.EE
 .UNINDENT
 .UNINDENT
 .sp
@@ -1680,12 +1554,10 @@ To forward tunneled GRE packets to VF 0:
 .INDENT 2.0
 .INDENT 3.5
 .sp
-.nf
-.ft C
+.EX
 ethtool \-U enp130s0 flow\-type ether user\-def 0x8000000001000000
 action 0x10000ffff
-.ft P
-.fi
+.EE
 .UNINDENT
 .UNINDENT
 .sp
@@ -1694,11 +1566,9 @@ module parameter is set to UDP:
 .INDENT 2.0
 .INDENT 3.5
 .sp
-.nf
-.ft C
+.EX
 ethtool \-U enp130s0 flow\-type udp4 dst\-port 4789 action 0xffffffff00000000
-.ft P
-.fi
+.EE
 .UNINDENT
 .UNINDENT
 .UNINDENT
@@ -1725,11 +1595,9 @@ To enable or disable Rx or Tx Flow Control:
 .INDENT 0.0
 .INDENT 3.5
 .sp
-.nf
-.ft C
+.EX
 ethtool \-A <ethX> rx <on|off> tx <on|off>
-.ft P
-.fi
+.EE
 .UNINDENT
 .UNINDENT
 .sp
@@ -1746,11 +1614,9 @@ To enable or disable auto\-negotiation:
 .INDENT 0.0
 .INDENT 3.5
 .sp
-.nf
-.ft C
+.EX
 ethtool \-s <ethX> autoneg <on|off>
-.ft P
-.fi
+.EE
 .UNINDENT
 .UNINDENT
 .sp
@@ -1775,11 +1641,9 @@ more options for Receive Side Scaling (RSS) hash byte configuration.
 .INDENT 0.0
 .INDENT 3.5
 .sp
-.nf
-.ft C
+.EX
 ethtool \-N <ethX> rx\-flow\-hash <type> <option>
-.ft P
-.fi
+.EE
 .UNINDENT
 .UNINDENT
 .sp
@@ -1828,11 +1692,9 @@ traffic, use the following:
 .INDENT 0.0
 .INDENT 3.5
 .sp
-.nf
-.ft C
+.EX
 ethtool \-N <ethX> rx\-flow\-hash tcp4 sd
-.ft P
-.fi
+.EE
 .UNINDENT
 .UNINDENT
 .sp
@@ -1841,11 +1703,9 @@ following:
 .INDENT 0.0
 .INDENT 3.5
 .sp
-.nf
-.ft C
+.EX
 ethtool \-N <ethX> rx\-flow\-hash udp6 sdfn
-.ft P
-.fi
+.EE
 .UNINDENT
 .UNINDENT
 .SS Application Device Queues (ADQ)
@@ -1864,13 +1724,11 @@ loaded. For example:
 .INDENT 2.0
 .INDENT 3.5
 .sp
-.nf
-.ft C
+.EX
 modprobe sch_mqprio
 modprobe act_mirred
 modprobe cls_flower
-.ft P
-.fi
+.EE
 .UNINDENT
 .UNINDENT
 .IP \(bu 2
@@ -1880,14 +1738,12 @@ We recommend the following installation method:
 .INDENT 2.0
 .INDENT 3.5
 .sp
-.nf
-.ft C
+.EX
 cd iproute2
 \&./configure
 make DESTDIR=/opt/iproute2 install
 ln \-s /opt/iproute2/sbin/tc /usr/local/sbin/tc
-.ft P
-.fi
+.EE
 .UNINDENT
 .UNINDENT
 .IP \(bu 2
@@ -1925,13 +1781,11 @@ Use the tc command to create traffic classes. You can create a maximum of
 .INDENT 3.0
 .INDENT 3.5
 .sp
-.nf
-.ft C
+.EX
 tc qdisc add dev <ethX> root mqprio num_tc <tcs> map <priorities>
 queues <count1@offset1 ...> hw 1 mode channel shaper bw_rlimit
 min_rate <min_rate1 ...> max_rate <max_rate1 ...>
-.ft P
-.fi
+.EE
 .UNINDENT
 .UNINDENT
 .UNINDENT
@@ -1999,11 +1853,9 @@ Enable hardware TC offload on the interface:
 .INDENT 3.0
 .INDENT 3.5
 .sp
-.nf
-.ft C
+.EX
 ethtool \-K <ethX> hw\-tc\-offload on
-.ft P
-.fi
+.EE
 .UNINDENT
 .UNINDENT
 .IP 3. 3
@@ -2011,11 +1863,9 @@ Add \fBclsact\fP qdisc to enable adding ingress/egress filters for Rx/Tx:
 .INDENT 3.0
 .INDENT 3.5
 .sp
-.nf
-.ft C
+.EX
 tc qdisc add dev <ethX> clsact
-.ft P
-.fi
+.EE
 .UNINDENT
 .UNINDENT
 .IP 4. 3
@@ -2023,11 +1873,9 @@ Verify successful TC creation after qdisc is created:
 .INDENT 3.0
 .INDENT 3.5
 .sp
-.nf
-.ft C
+.EX
 tc qdisc show dev <ethX> ingress
-.ft P
-.fi
+.EE
 .UNINDENT
 .UNINDENT
 .UNINDENT
@@ -2041,12 +1889,10 @@ tc0 and 4\-7 for tc1, and max Tx rate set to 1Gbit for tc0 and 3Gbit for tc1:
 .INDENT 0.0
 .INDENT 3.5
 .sp
-.nf
-.ft C
+.EX
 tc qdisc add dev ens4f0 root mqprio num_tc 2 map 0 0 0 0 1 1 1 1 queues
 16@0 16@16 hw 1 mode channel shaper bw_rlimit max_rate 1Gbit 3Gbit
-.ft P
-.fi
+.EE
 .UNINDENT
 .UNINDENT
 .sp
@@ -2076,12 +1922,10 @@ To view all TC filters:
 .INDENT 0.0
 .INDENT 3.5
 .sp
-.nf
-.ft C
+.EX
 tc filter show dev <ethX> ingress
 tc filter show dev <ethX> egress
-.ft P
-.fi
+.EE
 .UNINDENT
 .UNINDENT
 .INDENT 0.0
@@ -2147,12 +1991,10 @@ destination port to the given TC:
 .INDENT 2.0
 .INDENT 3.5
 .sp
-.nf
-.ft C
+.EX
 tc filter add dev <ethX> protocol ip ingress prio 1 flower dst_ip
 <ip_address> ip_proto tcp dst_port <port_number> skip_sw hw_tc 1
-.ft P
-.fi
+.EE
 .UNINDENT
 .UNINDENT
 .IP \(bu 2
@@ -2163,12 +2005,10 @@ source port to the given TC associated with the given priority:
 .INDENT 2.0
 .INDENT 3.5
 .sp
-.nf
-.ft C
+.EX
 tc filter add dev <ethX> protocol ip egress prio 1 flower src_ip
 <ip_address> ip_proto tcp src_port <port_number> action skbedit priority 1
-.ft P
-.fi
+.EE
 .UNINDENT
 .UNINDENT
 .IP \(bu 2
@@ -2179,13 +2019,11 @@ destination port to the given TC using the VLAN protocol (802.1Q):
 .INDENT 2.0
 .INDENT 3.5
 .sp
-.nf
-.ft C
+.EX
 tc filter add dev <ethX> protocol 802.1Q ingress prio 1 flower
 dst_ip <ip address> eth_type ipv4 ip_proto tcp dst_port <port_number>
 vlan_id <vlan_id> skip_sw hw_tc 1
-.ft P
-.fi
+.EE
 .UNINDENT
 .UNINDENT
 .UNINDENT
@@ -2200,15 +2038,13 @@ but can have different match values.
 .INDENT 0.0
 .INDENT 3.5
 .sp
-.nf
-.ft C
+.EX
 tc filter add dev <ethX> protocol ip ingress prio 1 flower ip_proto
 tcp dst_port <port_number> skip_sw hw_tc 1
 
 tc filter add dev <ethX> protocol ip egress prio 1 flower ip_proto tcp
 src_port <port_number> action skbedit priority 1
-.ft P
-.fi
+.EE
 .UNINDENT
 .UNINDENT
 .sp
@@ -2216,15 +2052,13 @@ For example:
 .INDENT 0.0
 .INDENT 3.5
 .sp
-.nf
-.ft C
+.EX
 tc filter add dev ens4f0 protocol ip ingress prio 1 flower ip_proto
 tcp dst_port 5555 skip_sw hw_tc 1
 
 tc filter add dev ens4f0 protocol ip egress prio 1 flower ip_proto
 tcp src_port 5555 action skbedit priority 1
-.ft P
-.fi
+.EE
 .UNINDENT
 .UNINDENT
 .UNINDENT
@@ -2268,11 +2102,9 @@ MAC pruning on received packets:
 .INDENT 0.0
 .INDENT 3.5
 .sp
-.nf
-.ft C
+.EX
 ethtool \-\-set\-priv\-flags <ethX> disable\-source\-pruning on|off
-.ft P
-.fi
+.EE
 .UNINDENT
 .UNINDENT
 .sp
@@ -2311,11 +2143,9 @@ primary device and all other VFs are secondary devices.
 .INDENT 0.0
 .INDENT 3.5
 .sp
-.nf
-.ft C
+.EX
 ethtool \-\-set\-priv\-flags <ethX> vf\-source\-pruning on|off
-.ft P
-.fi
+.EE
 .UNINDENT
 .UNINDENT
 .sp
@@ -2340,13 +2170,11 @@ can be perfomed in any order. For example:
 .INDENT 0.0
 .INDENT 3.5
 .sp
-.nf
-.ft C
+.EX
 ip link set <ethX> vf <vf id> spoofchk off
 ip link set <ethX> vf <vf id> trust on
 ethtool \-\-set\-priv\-flag <ethX> vf\-source\-pruning off
-.ft P
-.fi
+.EE
 .UNINDENT
 .UNINDENT
 .UNINDENT
@@ -2387,12 +2215,10 @@ Example:
 .INDENT 0.0
 .INDENT 3.5
 .sp
-.nf
-.ft C
+.EX
 ethtool \-\-show\-eee <ethX>
 ethtool \-\-set\-eee <ethX> [eee on|off]
-.ft P
-.fi
+.EE
 .UNINDENT
 .UNINDENT
 .SS Disabling Physical Link When the Interface Is Brought Down
@@ -2405,12 +2231,10 @@ Use ethtool to view and set link\-down\-on\-close, as follows:
 .INDENT 0.0
 .INDENT 3.5
 .sp
-.nf
-.ft C
+.EX
 ethtool \-\-show\-priv\-flags <ethX>
 ethtool \-\-set\-priv\-flags <ethX> link\-down\-on\-close [on|off]
-.ft P
-.fi
+.EE
 .UNINDENT
 .UNINDENT
 .SS Jumbo Frames
@@ -2423,12 +2247,10 @@ where \fB<ethX>\fP is the interface number:
 .INDENT 0.0
 .INDENT 3.5
 .sp
-.nf
-.ft C
+.EX
 ip link set mtu 9000 dev <ethX>
 ip link set up dev <ethX>
-.ft P
-.fi
+.EE
 .UNINDENT
 .UNINDENT
 .sp
@@ -2470,11 +2292,9 @@ To see the speed configurations your device supports, run the following:
 .INDENT 0.0
 .INDENT 3.5
 .sp
-.nf
-.ft C
+.EX
 ethtool <ethX>
-.ft P
-.fi
+.EE
 .UNINDENT
 .UNINDENT
 .sp
@@ -2483,11 +2303,9 @@ use the following:
 .INDENT 0.0
 .INDENT 3.5
 .sp
-.nf
-.ft C
+.EX
 ethtool \-s <ethX> speed <desired speed in Mbps>
-.ft P
-.fi
+.EE
 .UNINDENT
 .UNINDENT
 .sp
@@ -2495,11 +2313,9 @@ For example, to set the speed to 10Gbps, use:
 .INDENT 0.0
 .INDENT 3.5
 .sp
-.nf
-.ft C
+.EX
 ethtool \-s <ethX> speed 10000
-.ft P
-.fi
+.EE
 .UNINDENT
 .UNINDENT
 .sp
@@ -2519,11 +2335,9 @@ is a bitmask of the desired speeds:
 .INDENT 0.0
 .INDENT 3.5
 .sp
-.nf
-.ft C
+.EX
 ethtool \-s <ethX> advertise N
-.ft P
-.fi
+.EE
 .UNINDENT
 .UNINDENT
 .sp
@@ -2531,11 +2345,9 @@ For example, to have your device advertise 10000baseSR Full, use:
 .INDENT 0.0
 .INDENT 3.5
 .sp
-.nf
-.ft C
+.EX
 ethtool \-s <ethX> advertise 0x80000000000
-.ft P
-.fi
+.EE
 .UNINDENT
 .UNINDENT
 .sp
@@ -2543,7 +2355,7 @@ For more details, please refer to the ethtool man page.
 .SS NAPI
 .sp
 This driver supports NAPI (Rx polling mode). For more information on NAPI, see
-\fI\%https://docs.kernel.org/networking/napi.html\fP\&.
+\X'tty: link https://docs.kernel.org/networking/napi.html'\fI\%https://docs.kernel.org/networking/napi.html\fP\X'tty: link'\&.
 .SS IEEE 802.1ad (QinQ) Support
 .sp
 The IEEE 802.1ad standard, informally known as QinQ, allows for multiple VLAN
@@ -2556,12 +2368,10 @@ The following are examples of how to configure 802.1ad (QinQ):
 .INDENT 0.0
 .INDENT 3.5
 .sp
-.nf
-.ft C
+.EX
 ip link add link eth0 eth0.24 type vlan proto 802.1ad id 24
 ip link add link eth0.24 eth0.24.371 type vlan proto 802.1Q id 371
-.ft P
-.fi
+.EE
 .UNINDENT
 .UNINDENT
 .sp
@@ -2596,11 +2406,9 @@ the device:
 .INDENT 0.0
 .INDENT 3.5
 .sp
-.nf
-.ft C
+.EX
 ethtool \-T <ethX>
-.ft P
-.fi
+.EE
 .UNINDENT
 .UNINDENT
 .SS Tunnel/Overlay Stateless Offloads
@@ -2612,11 +2420,9 @@ To view the current state of all offloads:
 .INDENT 0.0
 .INDENT 3.5
 .sp
-.nf
-.ft C
+.EX
 ethtool \-k <ethX>
-.ft P
-.fi
+.EE
 .UNINDENT
 .UNINDENT
 .SS Multiple Functions per Port
@@ -2713,7 +2519,7 @@ In software\-based DCBX mode, you can configure DCB parameters using
 software LLDP/DCBX agents that interface with the Linux kernel\(aqs DCB
 Netlink API. We recommend using OpenLLDP as the DCBX agent when running
 in software mode. For more information, see the OpenLLDP man pages and
-\fI\%https://github.com/intel/openlldp\fP\&.
+\X'tty: link https://github.com/intel/openlldp'\fI\%https://github.com/intel/openlldp\fP\X'tty: link'\&.
 .IP \(bu 2
 The driver implements the DCB netlink interface layer to allow the user
 space to communicate with the driver and query DCB configuration for the
@@ -2730,11 +2536,9 @@ To enable LLDP:
 .INDENT 0.0
 .INDENT 3.5
 .sp
-.nf
-.ft C
+.EX
 ethtool \-\-set\-priv\-flags <ethX> disable\-fw\-lldp off
-.ft P
-.fi
+.EE
 .UNINDENT
 .UNINDENT
 .sp
@@ -2742,11 +2546,9 @@ To disable LLDP:
 .INDENT 0.0
 .INDENT 3.5
 .sp
-.nf
-.ft C
+.EX
 ethtool \-\-set\-priv\-flags <ethX> disable\-fw\-lldp on
-.ft P
-.fi
+.EE
 .UNINDENT
 .UNINDENT
 .sp
@@ -2754,11 +2556,9 @@ To check the current LLDP setting:
 .INDENT 0.0
 .INDENT 3.5
 .sp
-.nf
-.ft C
+.EX
 ethtool \-\-show\-priv\-flags <ethX>
-.ft P
-.fi
+.EE
 .UNINDENT
 .UNINDENT
 .sp
@@ -2840,11 +2640,9 @@ For example:
 .INDENT 0.0
 .INDENT 3.5
 .sp
-.nf
-.ft C
+.EX
 /lib/firmware/intel/i40e/ddp
-.ft P
-.fi
+.EE
 .UNINDENT
 .UNINDENT
 .sp
@@ -2852,11 +2650,9 @@ Then use the ethtool \-f|\-\-flash flag with region 100:
 .INDENT 0.0
 .INDENT 3.5
 .sp
-.nf
-.ft C
+.EX
 ethtool \-f <ethX> <profile name> 100
-.ft P
-.fi
+.EE
 .UNINDENT
 .UNINDENT
 .sp
@@ -2864,11 +2660,9 @@ For example:
 .INDENT 0.0
 .INDENT 3.5
 .sp
-.nf
-.ft C
+.EX
 ethtool \-f eth0 gtp.pkgo 100
-.ft P
-.fi
+.EE
 .UNINDENT
 .UNINDENT
 .sp
@@ -2877,11 +2671,9 @@ profile name:
 .INDENT 0.0
 .INDENT 3.5
 .sp
-.nf
-.ft C
+.EX
 ethtool \-f <ethX> \- 100
-.ft P
-.fi
+.EE
 .UNINDENT
 .UNINDENT
 .sp
@@ -2889,11 +2681,9 @@ For example:
 .INDENT 0.0
 .INDENT 3.5
 .sp
-.nf
-.ft C
+.EX
 ethtool \-f eth0 \- 100
-.ft P
-.fi
+.EE
 .UNINDENT
 .UNINDENT
 .sp
@@ -2922,7 +2712,7 @@ crashes, or system hangs.
 .sp
 More details about Dynamic Device Personalization can be found on the Intel
 Developer Zone site:
-\fI\%https://software.intel.com/en\-us/articles/dynamic\-device\-personalization\-for\-intel\-ethernet\-700\-series\fP
+\X'tty: link https://software.intel.com/en-us/articles/dynamic-device-personalization-for-intel-ethernet-700-series'\fI\%https://software.intel.com/en\-us/articles/dynamic\-device\-personalization\-for\-intel\-ethernet\-700\-series\fP\X'tty: link'
 .SS SR\-IOV Hypervisor Management Interface
 .sp
 The sysfs file structure below supports the SR\-IOV hypervisor management
@@ -2930,8 +2720,7 @@ interface:
 .INDENT 0.0
 .INDENT 3.5
 .sp
-.nf
-.ft C
+.EX
 /sys/class/net/<ethX>/device/sriov (see 1 below)
 +\-\- qos
 | +\-\- [TC, 0\-7]
@@ -2973,8 +2762,7 @@ interface:
 ||    +\-\- share
 ||    +\-\- Max_TC_TX_Rate
 ||  +\-\- share
-.ft P
-.fi
+.EE
 .UNINDENT
 .UNINDENT
 .INDENT 0.0
@@ -3000,11 +2788,9 @@ Example 1: set priority 0 and 1 to traffic class 0:
 .INDENT 7.0
 .INDENT 3.5
 .sp
-.nf
-.ft C
+.EX
 echo 0,1 > /sys/class/net/p1p1/device/sriov/qos/0/priority
-.ft P
-.fi
+.EE
 .UNINDENT
 .UNINDENT
 .sp
@@ -3012,11 +2798,9 @@ Example 2: display current setting for TC3:
 .INDENT 7.0
 .INDENT 3.5
 .sp
-.nf
-.ft C
+.EX
 cat /sys/class/net/p1p1/device/sriov/qos/3/priority
-.ft P
-.fi
+.EE
 .UNINDENT
 .UNINDENT
 .TP
@@ -3027,11 +2811,9 @@ Example 1: set LSP for traffic class 0:
 .INDENT 7.0
 .INDENT 3.5
 .sp
-.nf
-.ft C
+.EX
 echo on > /sys/class/net/p1p1/device/sriov/qos/0/lsp
-.ft P
-.fi
+.EE
 .UNINDENT
 .UNINDENT
 .sp
@@ -3039,11 +2821,9 @@ Example 2: display current LSP setting for TC0:
 .INDENT 7.0
 .INDENT 3.5
 .sp
-.nf
-.ft C
+.EX
 cat /sys/class/net/p1p1/device/sriov/qos/0/lsp
-.ft P
-.fi
+.EE
 .UNINDENT
 .UNINDENT
 .TP
@@ -3054,11 +2834,9 @@ Example 1: set max bandwidth of 2Gbps for traffic class 2:
 .INDENT 7.0
 .INDENT 3.5
 .sp
-.nf
-.ft C
+.EX
 echo 2000 > /sys/class/net/p1p1/device/sriov/qos/2/max_bw
-.ft P
-.fi
+.EE
 .UNINDENT
 .UNINDENT
 .sp
@@ -3066,11 +2844,9 @@ Example 2: display current setting for TC0:
 .INDENT 7.0
 .INDENT 3.5
 .sp
-.nf
-.ft C
+.EX
 cat /sys/class/net/p1p1/device/sriov/qos/0/max_bw
-.ft P
-.fi
+.EE
 .UNINDENT
 .UNINDENT
 .TP
@@ -3085,11 +2861,9 @@ Example 1: add egress traffic mirroring on PF p1p2 to VF 7:
 .INDENT 7.0
 .INDENT 3.5
 .sp
-.nf
-.ft C
+.EX
 echo add 7 > /sys/class/net/p1p2/device/sriov/egress_mirror
-.ft P
-.fi
+.EE
 .UNINDENT
 .UNINDENT
 .sp
@@ -3097,11 +2871,9 @@ Example 2: remove egress traffic mirroring on PF p1p2 to VF 7:
 .INDENT 7.0
 .INDENT 3.5
 .sp
-.nf
-.ft C
+.EX
 echo rem 7 > /sys/class/net/p1p2/device/sriov/egress_mirror
-.ft P
-.fi
+.EE
 .UNINDENT
 .UNINDENT
 .TP
@@ -3112,11 +2884,9 @@ Example 1: add ingress traffic mirroring on PF p1p2 to VF 7:
 .INDENT 7.0
 .INDENT 3.5
 .sp
-.nf
-.ft C
+.EX
 echo add 7 > /sys/class/net/p1p2/device/sriov/ingress_mirror
-.ft P
-.fi
+.EE
 .UNINDENT
 .UNINDENT
 .sp
@@ -3124,11 +2894,9 @@ Example 2: remove ingress traffic mirroring on PF p1p2 to VF 7:
 .INDENT 7.0
 .INDENT 3.5
 .sp
-.nf
-.ft C
+.EX
 echo rem 7 > /sys/class/net/p1p2/device/sriov/inress_mirror
-.ft P
-.fi
+.EE
 .UNINDENT
 .UNINDENT
 .TP
@@ -3152,11 +2920,9 @@ Example 1: set TPID to 0x88A8:
 .INDENT 7.0
 .INDENT 3.5
 .sp
-.nf
-.ft C
+.EX
 echo 0x88a8 > /sys/class/net/p1p0/device/sriov/tpid
-.ft P
-.fi
+.EE
 .UNINDENT
 .UNINDENT
 .sp
@@ -3164,11 +2930,9 @@ Example 2: show the configured value:
 .INDENT 7.0
 .INDENT 3.5
 .sp
-.nf
-.ft C
+.EX
 cat /sys/class/net/p1p0/device/sriov/tpid
-.ft P
-.fi
+.EE
 .UNINDENT
 .UNINDENT
 .TP
@@ -3186,11 +2950,9 @@ Example 1: mirror traffic based upon VLANs 2,4,6,18\-22 to VF 3 of PF p1p1:
 .INDENT 7.0
 .INDENT 3.5
 .sp
-.nf
-.ft C
+.EX
 echo add 2,4,6,18\-22 > /sys/class/net/p1p1/device/sriov/3/vlan_mirror
-.ft P
-.fi
+.EE
 .UNINDENT
 .UNINDENT
 .sp
@@ -3198,11 +2960,9 @@ Example 2: remove VLAN 4, 15\-17 from traffic mirroring at destination VF 3:
 .INDENT 7.0
 .INDENT 3.5
 .sp
-.nf
-.ft C
+.EX
 echo rem 15\-17 > /sys/class/net/p1p1/device/sriov/3/vlan_mirror
-.ft P
-.fi
+.EE
 .UNINDENT
 .UNINDENT
 .sp
@@ -3210,11 +2970,9 @@ Example 3: remove all VLANs from mirroring at VF 3:
 .INDENT 7.0
 .INDENT 3.5
 .sp
-.nf
-.ft C
+.EX
 echo rem 0 \- 4095> /sys/class/net/p1p1/device/sriov/3/vlan_mirror
-.ft P
-.fi
+.EE
 .UNINDENT
 .UNINDENT
 .TP
@@ -3232,11 +2990,9 @@ a selected VF, 1, for filtering, with the sysfs support:
 .INDENT 7.0
 .INDENT 3.5
 .sp
-.nf
-.ft C
+.EX
 echo add 2,4,5,10\-20 > /sys/class/net/p1p2/device/sriov/1/trunk
-.ft P
-.fi
+.EE
 .UNINDENT
 .UNINDENT
 .sp
@@ -3244,11 +3000,9 @@ Example 2: remove VLANs 5, 11\-13 from PF p1p2 VF 1 with sysfs:
 .INDENT 7.0
 .INDENT 3.5
 .sp
-.nf
-.ft C
+.EX
 echo rem 5,11\-13 > /sys/class/net/p1p2/device/sriov/1/trunk
-.ft P
-.fi
+.EE
 .UNINDENT
 .UNINDENT
 .sp
@@ -3268,11 +3022,9 @@ Example 1: allow untagged packet to VF 1 on p1p2:
 .INDENT 7.0
 .INDENT 3.5
 .sp
-.nf
-.ft C
+.EX
 echo on > /sys/class/net/p1p2/device/sriov/1/allow_untagged
-.ft P
-.fi
+.EE
 .UNINDENT
 .UNINDENT
 .sp
@@ -3280,11 +3032,9 @@ Example 2: disable untagged frames:
 .INDENT 7.0
 .INDENT 3.5
 .sp
-.nf
-.ft C
+.EX
 echo off > /sys/class/net/p1p2/device/sriov/1/allow_untagged
-.ft P
-.fi
+.EE
 .UNINDENT
 .UNINDENT
 .TP
@@ -3295,11 +3045,9 @@ Example 1: add egress traffic mirroring on PF p1p2 VF 1 to VF 7:
 .INDENT 7.0
 .INDENT 3.5
 .sp
-.nf
-.ft C
+.EX
 echo add 7 > /sys/class/net/p1p2/device/sriov/1/egress_mirror
-.ft P
-.fi
+.EE
 .UNINDENT
 .UNINDENT
 .sp
@@ -3307,11 +3055,9 @@ Example 2: remove egress traffic mirroring on PF p1p2 VF 1 to VF 7:
 .INDENT 7.0
 .INDENT 3.5
 .sp
-.nf
-.ft C
+.EX
 echo rem 7 > /sys/class/net/p1p2/device/sriov/1/egress_mirror
-.ft P
-.fi
+.EE
 .UNINDENT
 .UNINDENT
 .TP
@@ -3322,11 +3068,9 @@ Example 1: mirror ingress traffic on PF p1p2 VF 1 to VF 7:
 .INDENT 7.0
 .INDENT 3.5
 .sp
-.nf
-.ft C
+.EX
 echo add 7 > /sys/class/net/p1p2/device/sriov/1/ingress_mirror
-.ft P
-.fi
+.EE
 .UNINDENT
 .UNINDENT
 .sp
@@ -3334,11 +3078,9 @@ Example 2: show current ingress mirroring configuration for VF 1:
 .INDENT 7.0
 .INDENT 3.5
 .sp
-.nf
-.ft C
+.EX
 cat /sys/class/net/p1p2/device/sriov/1/ingress_mirror
-.ft P
-.fi
+.EE
 .UNINDENT
 .UNINDENT
 .TP
@@ -3349,11 +3091,9 @@ Example 1: allow traffic switching between VFs on the same PF:
 .INDENT 7.0
 .INDENT 3.5
 .sp
-.nf
-.ft C
+.EX
 echo ON > /sys/class/net/p1p2/device/sriov/loopback
-.ft P
-.fi
+.EE
 .UNINDENT
 .UNINDENT
 .sp
@@ -3361,11 +3101,9 @@ Example 2: send Hairpin traffic to the switch to which the PF is connected:
 .INDENT 7.0
 .INDENT 3.5
 .sp
-.nf
-.ft C
+.EX
 echo OFF > /sys/class/net/p1p2/device/sriov/loopback
-.ft P
-.fi
+.EE
 .UNINDENT
 .UNINDENT
 .sp
@@ -3373,11 +3111,9 @@ Example 3: show loopback configuration:
 .INDENT 7.0
 .INDENT 3.5
 .sp
-.nf
-.ft C
+.EX
 cat /sys/class/net/p1p2/device/sriov/loopback
-.ft P
-.fi
+.EE
 .UNINDENT
 .UNINDENT
 .TP
@@ -3389,11 +3125,9 @@ Example 1: set default MAC address to VF 1:
 .INDENT 7.0
 .INDENT 3.5
 .sp
-.nf
-.ft C
+.EX
 echo \(dq00:11:22:33:44:55\(dq > /sys/class/net/p1p2/device/sriov/1/mac
-.ft P
-.fi
+.EE
 .UNINDENT
 .UNINDENT
 .sp
@@ -3401,11 +3135,9 @@ Example 2: show default MAC address:
 .INDENT 7.0
 .INDENT 3.5
 .sp
-.nf
-.ft C
+.EX
 cat /sys/class/net/p1p2/device/sriov/1/mac
-.ft P
-.fi
+.EE
 .UNINDENT
 .UNINDENT
 .TP
@@ -3419,11 +3151,9 @@ Example 1: add mac 00:11:22:33:44:55 and 00:66:55:44:33:22 to PF p1p2 VF 1:
 .INDENT 7.0
 .INDENT 3.5
 .sp
-.nf
-.ft C
+.EX
 echo add \(dq00:11:22:33:44:55,00:66:55:44:33:22\(dq > /sys/class/net/p1p2/device/sriov/1/mac_list
-.ft P
-.fi
+.EE
 .UNINDENT
 .UNINDENT
 .sp
@@ -3431,11 +3161,9 @@ Example 2: delete mac 00:11:22:33:44:55 from above VF device:
 .INDENT 7.0
 .INDENT 3.5
 .sp
-.nf
-.ft C
+.EX
 echo rem 00:11:22:33:44:55 > /sys/class/net/p1p2/device/sriov/1/mac_list
-.ft P
-.fi
+.EE
 .UNINDENT
 .UNINDENT
 .sp
@@ -3443,11 +3171,9 @@ Example 3: display a VF MAC address list:
 .INDENT 7.0
 .INDENT 3.5
 .sp
-.nf
-.ft C
+.EX
 cat /sys/class/net/p1p2/device/sriov/1/mac_lis
-.ft P
-.fi
+.EE
 .UNINDENT
 .UNINDENT
 .TP
@@ -3459,11 +3185,9 @@ Example 1: set MCAST promiscuous on PF p1p2 VF 1:
 .INDENT 7.0
 .INDENT 3.5
 .sp
-.nf
-.ft C
+.EX
 echo add mcast > /sys/class/net/p1p2/device/sriov/1/promisc
-.ft P
-.fi
+.EE
 .UNINDENT
 .UNINDENT
 .sp
@@ -3471,11 +3195,9 @@ Example 2: set UCAST promiscuous on PF p1p2 VF 1:
 .INDENT 7.0
 .INDENT 3.5
 .sp
-.nf
-.ft C
+.EX
 echo add ucast > /sys/class/net/p1p2/device/sriov/1/promisc
-.ft P
-.fi
+.EE
 .UNINDENT
 .UNINDENT
 .sp
@@ -3483,11 +3205,9 @@ Example 3: unset MCAST promiscuous on PF p1p2 VF 1:
 .INDENT 7.0
 .INDENT 3.5
 .sp
-.nf
-.ft C
+.EX
 echo rem mcast > /sys/class/net/p1p2/device/sriov/1/promisc
-.ft P
-.fi
+.EE
 .UNINDENT
 .UNINDENT
 .sp
@@ -3495,11 +3215,9 @@ Example 4: show current promiscuous mode configuration:
 .INDENT 7.0
 .INDENT 3.5
 .sp
-.nf
-.ft C
+.EX
 cat /sys/class/net/p1p2/device/sriov/1/promisc
-.ft P
-.fi
+.EE
 .UNINDENT
 .UNINDENT
 .sp
@@ -3521,11 +3239,9 @@ Example 1: enable VLAN strip on VF 3:
 .INDENT 7.0
 .INDENT 3.5
 .sp
-.nf
-.ft C
+.EX
 echo ON > /sys/class/net/p1p1/device/sriov/3/vlan_strip
-.ft P
-.fi
+.EE
 .UNINDENT
 .UNINDENT
 .sp
@@ -3533,11 +3249,9 @@ Example 2: disable VLAN striping VF 3:
 .INDENT 7.0
 .INDENT 3.5
 .sp
-.nf
-.ft C
+.EX
 echo OFF > /sys/class/net/p1p1/device/sriov/3/vlan_strip
-.ft P
-.fi
+.EE
 .UNINDENT
 .UNINDENT
 .TP
@@ -3560,11 +3274,9 @@ Example 1: enable VF 3:
 .INDENT 7.0
 .INDENT 3.5
 .sp
-.nf
-.ft C
+.EX
 echo on > /sys/class/net/p1p1/device/sriov/3/enable
-.ft P
-.fi
+.EE
 .UNINDENT
 .UNINDENT
 .sp
@@ -3572,11 +3284,9 @@ Example 2: disable VF 3:
 .INDENT 7.0
 .INDENT 3.5
 .sp
-.nf
-.ft C
+.EX
 echo off > /sys/class/net/p1p1/device/sriov/3/enable
-.ft P
-.fi
+.EE
 .UNINDENT
 .UNINDENT
 .sp
@@ -3584,11 +3294,9 @@ Example 3: show VF 3 enable state:
 .INDENT 7.0
 .INDENT 3.5
 .sp
-.nf
-.ft C
+.EX
 cat /sys/class/net/p1p1/device/sriov/3/enable
-.ft P
-.fi
+.EE
 .UNINDENT
 .UNINDENT
 .TP
@@ -3599,11 +3307,9 @@ Example 1: display link status on link speed:
 .INDENT 7.0
 .INDENT 3.5
 .sp
-.nf
-.ft C
+.EX
 cat /sys/class/net/p1p2/device/sriov/1/link_state
-.ft P
-.fi
+.EE
 .UNINDENT
 .UNINDENT
 .sp
@@ -3611,11 +3317,9 @@ Example 2: set VF 1 to track status of PF link:
 .INDENT 7.0
 .INDENT 3.5
 .sp
-.nf
-.ft C
+.EX
 echo auto > /sys/class/net/p1p2/device/sriov/1/link_state
-.ft P
-.fi
+.EE
 .UNINDENT
 .UNINDENT
 .sp
@@ -3623,11 +3327,9 @@ Example 3: disable VF 1:
 .INDENT 7.0
 .INDENT 3.5
 .sp
-.nf
-.ft C
+.EX
 echo disable > /sys/class/net/p1p2/device/sriov/1/link_state
-.ft P
-.fi
+.EE
 .UNINDENT
 .UNINDENT
 .TP
@@ -3638,11 +3340,9 @@ Example 1: set queue type RSS for VF 3:
 .INDENT 7.0
 .INDENT 3.5
 .sp
-.nf
-.ft C
+.EX
 echo 0 > /sys/class/net/p1p1/device/sriov/3/queue_type
-.ft P
-.fi
+.EE
 .UNINDENT
 .UNINDENT
 .sp
@@ -3650,11 +3350,9 @@ Example 2: set type QoS for VF 3:
 .INDENT 7.0
 .INDENT 3.5
 .sp
-.nf
-.ft C
+.EX
 echo 1 > /sys/class/net/p1p1/device/sriov/3/queue_type
-.ft P
-.fi
+.EE
 .UNINDENT
 .UNINDENT
 .sp
@@ -3662,11 +3360,9 @@ Example 3: show queue type for VF 3:
 .INDENT 7.0
 .INDENT 3.5
 .sp
-.nf
-.ft C
+.EX
 cat /sys/class/net/p1p1/device/sriov/3/queue_type
-.ft P
-.fi
+.EE
 .UNINDENT
 .UNINDENT
 .TP
@@ -3682,11 +3378,9 @@ Example 1: set 8 queues for VF 5 if \fBqueue_type\fP is RSS:
 .INDENT 7.0
 .INDENT 3.5
 .sp
-.nf
-.ft C
+.EX
 echo 8 > /sys/class/net/p1p1/device/sriov/5/num_queues
-.ft P
-.fi
+.EE
 .UNINDENT
 .UNINDENT
 .sp
@@ -3694,11 +3388,9 @@ Example 2: show VF 5 number of queues for VF 5 type:
 .INDENT 7.0
 .INDENT 3.5
 .sp
-.nf
-.ft C
+.EX
 cat /sys/class/net/p1p1/device/sriov/5/num_queues
-.ft P
-.fi
+.EE
 .UNINDENT
 .UNINDENT
 .TP
@@ -3713,11 +3405,9 @@ Example 1: set 200Mbps limit for VF 3:
 .INDENT 7.0
 .INDENT 3.5
 .sp
-.nf
-.ft C
+.EX
 echo 200 > /sys/class/net/p1p1/device/sriov/3/max_tx_rate
-.ft P
-.fi
+.EE
 .UNINDENT
 .UNINDENT
 .sp
@@ -3725,11 +3415,9 @@ Example 2: show max_tx_rate for VF 3:
 .INDENT 7.0
 .INDENT 3.5
 .sp
-.nf
-.ft C
+.EX
 cat /sys/class/net/p1p1/device/sriov/3/max_tx_rate
-.ft P
-.fi
+.EE
 .UNINDENT
 .UNINDENT
 .TP
@@ -3756,11 +3444,9 @@ Example 1: display anti\-spoofing violations counter for VF 1:
 .INDENT 7.0
 .INDENT 3.5
 .sp
-.nf
-.ft C
+.EX
 cat /sys/class/net/p1p2/device/sriov/1/stats/tx_error
-.ft P
-.fi
+.EE
 .UNINDENT
 .UNINDENT
 .TP
@@ -3771,11 +3457,9 @@ Example 1: reset stats for VF 1:
 .INDENT 7.0
 .INDENT 3.5
 .sp
-.nf
-.ft C
+.EX
 echo 1 > /sys/class/net/p1p2/device/sriov/1/stats/reset_stats
-.ft P
-.fi
+.EE
 .UNINDENT
 .UNINDENT
 .TP
@@ -3786,12 +3470,10 @@ Example 1: set max sending rate for VF 0 TC2 to 2000Mbps:
 .INDENT 7.0
 .INDENT 3.5
 .sp
-.nf
-.ft C
+.EX
 echo 2000 > /sys/class/net/p1p2/device/sriov/0/qos/2/max_tc_tx_rate
 cat sys/class/net/p1p2/device/sriov/0/qos/2/max_tc_tx_rate
-.ft P
-.fi
+.EE
 .UNINDENT
 .UNINDENT
 .TP
@@ -3814,15 +3496,13 @@ the unspecified VFs (or PFs), the default value for \fBshare\fP is 0:
 .INDENT 7.0
 .INDENT 3.5
 .sp
-.nf
-.ft C
+.EX
 echo 10 > /sys/class/net/p1p1/device/sriov/0/qos/share
 echo 20 > /sys/class/net/p1p1/device/sriov/1/qos/share
 echo 1 > /sys/class/net/p1p1/device/sriov/qos/apply (kicks off a
   recalculation based upon bandwidth distribution parameters specified
   through qos/share sysfs)
-.ft P
-.fi
+.EE
 .UNINDENT
 .UNINDENT
 .sp
@@ -3830,12 +3510,10 @@ Example 2: display current bandwidth allocation for each VF:
 .INDENT 7.0
 .INDENT 3.5
 .sp
-.nf
-.ft C
+.EX
 cat /sys/class/net/p1p1/device/sriov/0/qos/share (return 10)
 cat /sys/class/net/p1p1/device/sriov/1/qos/share (return 20)
-.ft P
-.fi
+.EE
 .UNINDENT
 .UNINDENT
 .UNINDENT
@@ -3855,11 +3533,9 @@ PHY registers. For example:
 .INDENT 0.0
 .INDENT 3.5
 .sp
-.nf
-.ft C
+.EX
 ethtool \-d <ethX> > dump.txt
-.ft P
-.fi
+.EE
 .UNINDENT
 .UNINDENT
 .sp
@@ -3895,11 +3571,9 @@ Increase the number of queues available to the adapter:
 .INDENT 3.0
 .INDENT 3.5
 .sp
-.nf
-.ft C
+.EX
 ethtool \-L
-.ft P
-.fi
+.EE
 .UNINDENT
 .UNINDENT
 .UNINDENT
@@ -3915,11 +3589,9 @@ evenly:
 .INDENT 2.0
 .INDENT 3.5
 .sp
-.nf
-.ft C
+.EX
 scripts/set_irq_affinity \-x all <interface1> , [ <interface2>, ... ]
-.ft P
-.fi
+.EE
 .UNINDENT
 .UNINDENT
 .IP \(bu 2
@@ -3928,11 +3600,9 @@ are local to the adapter (same NUMA node):
 .INDENT 2.0
 .INDENT 3.5
 .sp
-.nf
-.ft C
+.EX
 scripts/set_irq_affinity \-x local <interface1> ,[ <interface2>, ... ]
-.ft P
-.fi
+.EE
 .UNINDENT
 .UNINDENT
 .IP \(bu 2
@@ -3950,11 +3620,9 @@ Check if the interface is dropping Rx packets due to buffers being full
 .INDENT 2.0
 .INDENT 3.5
 .sp
-.nf
-.ft C
+.EX
 ethtool \-S <ethX> | grep \(dqrx_dropped\(dq
-.ft P
-.fi
+.EE
 .UNINDENT
 .UNINDENT
 .IP \(bu 2
@@ -3964,11 +3632,9 @@ number of ring entries/descriptors:
 .INDENT 2.0
 .INDENT 3.5
 .sp
-.nf
-.ft C
+.EX
 ethtool \-G <ethX> rx <N>
-.ft P
-.fi
+.EE
 .UNINDENT
 .UNINDENT
 .sp
@@ -3986,11 +3652,9 @@ To set the interrupt rate manually, you must disable adaptive mode:
 .INDENT 0.0
 .INDENT 3.5
 .sp
-.nf
-.ft C
+.EX
 ethtool \-C <ethX> adaptive\-rx off adaptive\-tx off
-.ft P
-.fi
+.EE
 .UNINDENT
 .UNINDENT
 .sp
@@ -4004,11 +3668,9 @@ Setting \fBrx\-usecs\fP and \fBtx\-usecs\fP to 125 will limit interrupts to abou
 .INDENT 2.0
 .INDENT 3.5
 .sp
-.nf
-.ft C
+.EX
 ethtool \-C <ethX> adaptive\-rx off adaptive\-tx off rx\-usecs 125 tx\-usecs 125
-.ft P
-.fi
+.EE
 .UNINDENT
 .UNINDENT
 .UNINDENT
@@ -4024,11 +3686,9 @@ Setting \fBrx\-usecs\fP and \fBtx\-usecs\fP to 80 will limit interrupts to about
 .INDENT 2.0
 .INDENT 3.5
 .sp
-.nf
-.ft C
+.EX
 ethtool \-C <ethX> adaptive\-rx off adaptive\-tx off rx\-usecs 80 tx\-usecs 80
-.ft P
-.fi
+.EE
 .UNINDENT
 .UNINDENT
 .UNINDENT
@@ -4040,11 +3700,9 @@ Disable adaptive ITR and ITR by setting \fBrx\-usecs\fP and \fBtx\-usecs\fP to 0
 .INDENT 2.0
 .INDENT 3.5
 .sp
-.nf
-.ft C
+.EX
 ethtool \-C <ethX> adaptive\-rx off adaptive\-tx off rx\-usecs 0 tx\-usecs 0
-.ft P
-.fi
+.EE
 .UNINDENT
 .UNINDENT
 .UNINDENT
@@ -4060,11 +3718,9 @@ about 100,000 interrupts/second, for queues 1 and 3:
 .INDENT 2.0
 .INDENT 3.5
 .sp
-.nf
-.ft C
+.EX
 ethtool \-\-per\-queue <ethX> queue_mask 0xa \-\-coalesce adaptive\-rx off rx\-usecs 10
-.ft P
-.fi
+.EE
 .UNINDENT
 .UNINDENT
 .IP \(bu 2
@@ -4072,11 +3728,9 @@ To show the current coalesce settings for queues 1 and 3:
 .INDENT 2.0
 .INDENT 3.5
 .sp
-.nf
-.ft C
+.EX
 ethtool \-\-per\-queue <ethX> queue_mask 0xa \-\-show\-coalesce
-.ft P
-.fi
+.EE
 .UNINDENT
 .UNINDENT
 .UNINDENT
@@ -4101,12 +3755,10 @@ second, it limits total interrupts per second to 50,000 via the
 .INDENT 2.0
 .INDENT 3.5
 .sp
-.nf
-.ft C
+.EX
 ethtool \-C <ethX> adaptive\-rx off adaptive\-tx off rx\-usecs\-high 20
   rx\-usecs 5 tx\-usecs 5
-.ft P
-.fi
+.EE
 .UNINDENT
 .UNINDENT
 .UNINDENT
@@ -4121,12 +3773,10 @@ or by running the following command as root:
 .INDENT 2.0
 .INDENT 3.5
 .sp
-.nf
-.ft C
+.EX
 for file in \(gals /sys/class/net/<ethX>/queues/tx\-*/xps_cpus\(ga;
 do echo 0 > $file; done
-.ft P
-.fi
+.EE
 .UNINDENT
 .UNINDENT
 .IP \(bu 2
@@ -4139,11 +3789,9 @@ documentation for the number of queues supported.) For example:
 .INDENT 2.0
 .INDENT 3.5
 .sp
-.nf
-.ft C
+.EX
 ethtool \-L <virt_interface> rx <max> tx <max>
-.ft P
-.fi
+.EE
 .UNINDENT
 .UNINDENT
 .UNINDENT
@@ -4169,11 +3817,9 @@ may take longer than expected. Disabling FW\-LLDP may resolve the issue:
 .INDENT 0.0
 .INDENT 3.5
 .sp
-.nf
-.ft C
+.EX
 ethtool \-\-set\-priv\-flags <ethX> disable\-fw\-lldp on
-.ft P
-.fi
+.EE
 .UNINDENT
 .UNINDENT
 .SS Failure to enable MAX VFs when MFP and SR\-IOV enabled
@@ -4199,7 +3845,7 @@ newer kernel.
 .SS Driver Buffer Overflow Fix
 .sp
 The fix to resolve CVE\-2016\-8105, referenced in Intel SA\-00069
-<\fI\%https://www.intel.com/content/www/us/en/security\-center/advisory/intel\-sa\-00069.html\fP>,
+<\X'tty: link https://www.intel.com/content/www/us/en/security-center/advisory/intel-sa-00069.html'\fI\%https://www.intel.com/content/www/us/en/security\-center/advisory/intel\-sa\-00069.html\fP\X'tty: link'>,
 is included in this and future versions of the driver.
 .SS depmod warning messages about unknown symbol during installation
 .sp
@@ -4226,11 +3872,9 @@ If you experience significant performance issues with IOMMU, try using it in
 .INDENT 0.0
 .INDENT 3.5
 .sp
-.nf
-.ft C
+.EX
 intel_iommu=on iommu=pt
-.ft P
-.fi
+.EE
 .UNINDENT
 .UNINDENT
 .sp
@@ -4270,12 +3914,10 @@ down first to avoid the issue. For example:
 .INDENT 0.0
 .INDENT 3.5
 .sp
-.nf
-.ft C
+.EX
 ip link set <ethX> down
 ethtool \-L <ethX> combined 4
-.ft P
-.fi
+.EE
 .UNINDENT
 .UNINDENT
 .SS Intel Ethernet Flow Director Sideband Logic adds duplicate filter
@@ -4298,11 +3940,9 @@ the following:
 .INDENT 0.0
 .INDENT 3.5
 .sp
-.nf
-.ft C
+.EX
 echo 1 > /proc/sys/net/ipv4/conf/all/arp_filter
-.ft P
-.fi
+.EE
 .UNINDENT
 .UNINDENT
 .sp
@@ -4317,11 +3957,9 @@ can be made permanent by adding the following line to the file
 .INDENT 0.0
 .INDENT 3.5
 .sp
-.nf
-.ft C
+.EX
 net.ipv4.conf.all.arp_filter = 1
-.ft P
-.fi
+.EE
 .UNINDENT
 .UNINDENT
 .UNINDENT
@@ -4357,12 +3995,10 @@ writes one of the following messages in the system log:
 .INDENT 0.0
 .INDENT 3.5
 .sp
-.nf
-.ft C
+.EX
 PCI\-Express bandwidth available for this card is not sufficient for optimal
 performance. For optimal performance a x8 PCI\-Express slot is required.
-.ft P
-.fi
+.EE
 .UNINDENT
 .UNINDENT
 .sp
@@ -4370,13 +4006,11 @@ or:
 .INDENT 0.0
 .INDENT 3.5
 .sp
-.nf
-.ft C
+.EX
 PCI\-Express bandwidth available for this device may be insufficient for
 optimal performance. Please move the device to a different PCI\-e link with
 more lanes and/or higher transfer rate.
-.ft P
-.fi
+.EE
 .UNINDENT
 .UNINDENT
 .sp
@@ -4407,11 +4041,9 @@ the boot script may fail with the following message:
 .INDENT 0.0
 .INDENT 3.5
 .sp
-.nf
-.ft C
+.EX
 <ethX>: failed. No link present. Check cable?
-.ft P
-.fi
+.EE
 .UNINDENT
 .UNINDENT
 .sp
@@ -4424,11 +4056,9 @@ distributions that use the dracut script:
 .INDENT 0.0
 .INDENT 3.5
 .sp
-.nf
-.ft C
+.EX
 Warning: No carrier detected on interface <ethX>
-.ft P
-.fi
+.EE
 .UNINDENT
 .UNINDENT
 .sp
@@ -4472,11 +4102,9 @@ To work around this issue, disable Tx VLAN offload on VFs:
 .INDENT 0.0
 .INDENT 3.5
 .sp
-.nf
-.ft C
+.EX
 ethtool \-K <ethX> tx\-vlan\-offload off
-.ft P
-.fi
+.EE
 .UNINDENT
 .UNINDENT
 .sp
@@ -4506,14 +4134,14 @@ LBFO on a VF driver may result in failure to pass traffic.
 .SH SUPPORT
 .sp
 For general information, go to the Intel support website at
-\fI\%https://www.intel.com/support/\fP
+\X'tty: link https://www.intel.com/support/'\fI\%https://www.intel.com/support/\fP\X'tty: link'
 .sp
 or the Intel Ethernet Linux project hosted by GitHub at
-\fI\%https://github.com/intel/ethernet\-linux\-i40e\fP
+\X'tty: link https://github.com/intel/ethernet-linux-i40e'\fI\%https://github.com/intel/ethernet\-linux\-i40e\fP\X'tty: link'
 .sp
 If an issue is identified with the released source code on a supported kernel
 with a supported adapter, contact Intel Customer Support at
-\fI\%https://www.intel.com/content/www/us/en/support/products/36773/ethernet\-products.html\fP
+\X'tty: link https://www.intel.com/content/www/us/en/support/products/36773/ethernet-products.html'\fI\%https://www.intel.com/content/www/us/en/support/products/36773/ethernet\-products.html\fP\X'tty: link'
 .SH LICENSE
 .sp
 This program is free software; you can redistribute it and/or modify it under

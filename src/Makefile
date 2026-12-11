@@ -53,8 +53,8 @@ DRIVER := i40e
 ifneq ($(MAKECMDGOALS),help)
 include common.mk
 
-# i40e does not support building on kernels older than 2.6.32
-$(call minimum_kver_check,2,6,32)
+# i40e does not support building on kernels older than 3.15
+$(call minimum_kver_check,3,15,0)
 endif
 
 # Command to update initramfs or display a warning message

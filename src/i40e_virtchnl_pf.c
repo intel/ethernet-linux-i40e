@@ -279,7 +279,8 @@ static inline bool i40e_vc_isvalid_vsi_id(struct i40e_vf *vf, u16 vsi_id)
 	struct i40e_pf *pf = vf->pf;
 	struct i40e_vsi *vsi = i40e_find_vsi_from_id(pf, vsi_id);
 
-	return (vsi && (vsi->vf_id == vf->vf_id));
+	return (vsi && vsi->type == I40E_VSI_SRIOV &&
+		vsi->vf_id == vf->vf_id);
 }
 
 /**
@@ -324,7 +325,7 @@ static inline bool i40e_vc_isvalid_vector_id(struct i40e_vf *vf, u32 vector_id)
  * return PF relative queue id
  **/
 static u16 i40e_vc_get_pf_queue_id(struct i40e_vf *vf, u16 vsi_id,
-				   u8 vsi_queue_id)
+				   u16 vsi_queue_id)
 {
 	struct i40e_pf *pf = vf->pf;
 	struct i40e_vsi *vsi = i40e_find_vsi_from_id(pf, vsi_id);
@@ -334,12 +335,15 @@ static u16 i40e_vc_get_pf_queue_id(struct i40e_vf *vf, u16 vsi_id,
 		return pf_queue_id;
 
 	if (le16_to_cpu(vsi->info.mapping_flags) &
-	    I40E_AQ_VSI_QUE_MAP_NONCONTIG)
+	    I40E_AQ_VSI_QUE_MAP_NONCONTIG) {
+		if (vsi_queue_id >= ARRAY_SIZE(vsi->info.queue_mapping))
+			return pf_queue_id;
 		pf_queue_id =
 			le16_to_cpu(vsi->info.queue_mapping[vsi_queue_id]);
-	else
+	} else {
 		pf_queue_id = le16_to_cpu(vsi->info.queue_mapping[0]) +
 			      vsi_queue_id;
+	}
 
 	return pf_queue_id;
 }
@@ -3410,10 +3414,15 @@ static int i40e_vc_config_queues_msg(struct i40e_vf *vf, u8 *msg)
 		}
 	}
 
-	/* set vsi num_queue_pairs in use to num configured by VF */
+	/* set vsi num_queue_pairs in use to num configured by VF,
+	 * clamped to the allocated queue pairs so a VF cannot inflate
+	 * num_queue_pairs past its allocation and walk ring-stop into a
+	 * neighbouring VSI's queues on reset.
+ */
 	if (!vf->adq_enabled) {
 		pf->vsi[vf->lan_vsi_idx]->num_queue_pairs =
-			qci->num_queue_pairs;
+			min_t(u16, qci->num_queue_pairs,
+			      pf->vsi[vf->lan_vsi_idx]->alloc_queue_pairs);
 	} else {
 		for (i = 0; i < vf->num_tc; i++) {
 			vsi = pf->vsi[vf->ch[i].vsi_idx];
@@ -3534,7 +3543,7 @@ static int i40e_ctrl_vf_tx_rings(struct i40e_vsi *vsi, unsigned long q_map,
 	if (test_bit(__I40E_PORT_SUSPENDED, pf->state) && enable)
 		return ret;
 
-	for_each_set_bit(q_id, &q_map, I40E_MAX_VF_QUEUES) {
+	for_each_set_bit(q_id, &q_map, vsi->alloc_queue_pairs) {
 		ret = i40e_control_wait_tx_q(vsi->seid, pf,
 					     vsi->base_queue + q_id,
 					     false /*is xdp*/, enable);
@@ -3560,7 +3569,7 @@ static int i40e_ctrl_vf_rx_rings(struct i40e_vsi *vsi, unsigned long q_map,
 	if (test_bit(__I40E_PORT_SUSPENDED, pf->state) && enable)
 		return ret;
 
-	for_each_set_bit(q_id, &q_map, I40E_MAX_VF_QUEUES) {
+	for_each_set_bit(q_id, &q_map, vsi->alloc_queue_pairs) {
 		ret = i40e_control_wait_rx_q(pf, vsi->base_queue + q_id,
 					     enable);
 		if (ret)
@@ -3571,15 +3580,17 @@ static int i40e_ctrl_vf_rx_rings(struct i40e_vsi *vsi, unsigned long q_map,
 
 /**
  * i40e_vc_isvalid_vqs_bitmaps - validate Rx/Tx queue bitmaps from VIRTCHNL
+ * @vsi: the SRIOV VSI being configured
  * @vqs: virtchnl_queue_select structure containing bitmaps to validate
  *
  * Returns true if bitmaps are valid, else false
  */
-static bool i40e_vc_isvalid_vqs_bitmaps(struct virtchnl_queue_select *vqs)
+static bool i40e_vc_isvalid_vqs_bitmaps(struct i40e_vsi *vsi,
+					struct virtchnl_queue_select *vqs)
 {
 	if ((!vqs->rx_queues && !vqs->tx_queues) ||
-	    vqs->rx_queues >= BIT(I40E_MAX_VF_QUEUES) ||
-	    vqs->tx_queues >= BIT(I40E_MAX_VF_QUEUES))
+	    vqs->rx_queues >= BIT(vsi->alloc_queue_pairs) ||
+	    vqs->tx_queues >= BIT(vsi->alloc_queue_pairs))
 		return false;
 
 	return true;
@@ -3617,7 +3628,7 @@ static int i40e_vc_enable_queues_msg(struct i40e_vf *vf, u8 *msg)
 		goto error_param;
 	}
 
-	if (!i40e_vc_isvalid_vqs_bitmaps(vqs)) {
+	if (!i40e_vc_isvalid_vqs_bitmaps(pf->vsi[vf->lan_vsi_idx], vqs)) {
 		aq_ret = I40E_ERR_PARAM;
 		goto error_param;
 	}
@@ -3682,7 +3693,7 @@ static int i40e_vc_disable_queues_msg(struct i40e_vf *vf, u8 *msg)
 		goto error_param;
 	}
 
-	if (!i40e_vc_isvalid_vqs_bitmaps(vqs)) {
+	if (!i40e_vc_isvalid_vqs_bitmaps(pf->vsi[vf->lan_vsi_idx], vqs)) {
 		aq_ret = I40E_ERR_PARAM;
 		goto error_param;
 	}
