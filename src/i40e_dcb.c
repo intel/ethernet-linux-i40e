@@ -200,8 +200,15 @@ static void i40e_parse_ieee_app_tlv(struct i40e_lldp_org_tlv *tlv,
 		       I40E_LLDP_TLV_LEN_SHIFT);
 	buf = tlv->tlvinfo;
 
-	/* The App priority table starts 5 octets after TLV header */
-	length -= (sizeof(tlv->ouisubtype) + 1);
+	/* length includes the 4-byte organization identifier, but buf
+	 * points at tlv->tlvinfo after that identifier.  Reject
+	 * undersized TLVs before subtracting (to avoid u16 underflow),
+	 * then reduce length to the payload portion that buf addresses.
+	 */
+	if (length < sizeof(tlv->ouisubtype) + 1)
+		return;
+
+	length -= sizeof(tlv->ouisubtype);
 
 	/* Move offset to App Priority Table */
 	offset++;
@@ -214,7 +221,7 @@ static void i40e_parse_ieee_app_tlv(struct i40e_lldp_org_tlv *tlv,
 	 *   Bits:|23    21|20 19|18 16|15                0|
 	 *        -----------------------------------------
 	 */
-	while (offset < length) {
+	while (offset + 3 <= length && i < I40E_DCBX_MAX_APPS) {
 		dcbcfg->app[i].priority = (u8)((buf[offset] &
 						I40E_IEEE_APP_PRIO_MASK) >>
 					       I40E_IEEE_APP_PRIO_SHIFT);
@@ -298,7 +305,7 @@ static void i40e_parse_cee_pgcfg_tlv(struct i40e_cee_feat_tlv *tlv,
 	 *   Bits:|7  4|3  0|7  4|3  0|7  4|3  0|7  4|3  0|
 	 *        -----------------------------------------
 	 */
-	for (i = 0; i < 4; i++) {
+	for (i = 0; i < I40E_MAX_TRAFFIC_CLASS / 2; i++) {
 		priority = (u8)((buf[offset] & I40E_CEE_PGID_PRIO_1_MASK) >>
 				 I40E_CEE_PGID_PRIO_1_SHIFT);
 		etscfg->prioritytable[i * 2] =  priority;
@@ -351,6 +358,14 @@ static void i40e_parse_cee_pfccfg_tlv(struct i40e_cee_feat_tlv *tlv,
 	dcbcfg->pfc.pfccap = buf[1];
 }
 
+static u16 i40e_cee_feat_hdr_len(void)
+{
+	return sizeof(((struct i40e_cee_feat_tlv *)0)->hdr.operver) +
+	       sizeof(((struct i40e_cee_feat_tlv *)0)->hdr.maxver) +
+	       sizeof(((struct i40e_cee_feat_tlv *)0)->en_will_err) +
+	       sizeof(((struct i40e_cee_feat_tlv *)0)->subtype);
+}
+
 /**
  * i40e_parse_cee_app_tlv
  * @tlv: CEE DCBX APP TLV
@@ -359,15 +374,21 @@ static void i40e_parse_cee_pfccfg_tlv(struct i40e_cee_feat_tlv *tlv,
  * Parses CEE DCBX APP PRIO TLV
  **/
 static void i40e_parse_cee_app_tlv(struct i40e_cee_feat_tlv *tlv,
-				   struct i40e_dcbx_config *dcbcfg)
+				   struct i40e_dcbx_config *dcbcfg,
+				   u16 feat_hdr_len)
 {
-	u16 length, typelength, offset = 0;
 	struct i40e_cee_app_prio *app;
+	u16 length, typelength;
+	u16 offset;
 	u32 i;
 
+	offset = 0;
 	typelength = ntohs(tlv->hdr.typelen);
 	length = (u16)((typelength & I40E_LLDP_TLV_LEN_MASK) >>
 		       I40E_LLDP_TLV_LEN_SHIFT);
+	if (length < feat_hdr_len)
+		return;
+	length -= feat_hdr_len;
 
 	dcbcfg->numapps = length / sizeof(*app);
 	if (!dcbcfg->numapps)
@@ -416,11 +437,13 @@ static void i40e_parse_cee_app_tlv(struct i40e_cee_feat_tlv *tlv,
 static void i40e_parse_cee_tlv(struct i40e_lldp_org_tlv *tlv,
 			       struct i40e_dcbx_config *dcbcfg)
 {
-	u16 len, tlvlen, sublen, typelength;
+	u16 len, tlvlen, sublen, typelength, feat_hdr_len;
 	struct i40e_cee_feat_tlv *sub_tlv;
-	u8 subtype, feat_tlv_count = 0;
+	u8 subtype, feat_tlv_count;
 	u32 ouisubtype;
+	u8 *tlv_end;
 
+	feat_tlv_count = 0;
 	ouisubtype = ntohl(tlv->ouisubtype);
 	subtype = (u8)((ouisubtype & I40E_LLDP_TLV_SUBTYPE_MASK) >>
 		       I40E_LLDP_TLV_SUBTYPE_SHIFT);
@@ -438,22 +461,44 @@ static void i40e_parse_cee_tlv(struct i40e_lldp_org_tlv *tlv,
 		return;
 
 	sub_tlv = (struct i40e_cee_feat_tlv *)((char *)tlv + len);
+	feat_hdr_len = i40e_cee_feat_hdr_len();
+	/* Upper bound of the feature TLV payload; used to keep the
+	 * per-sub-TLV walk from stepping past the buffer.
+	 */
+	tlv_end = (u8 *)tlv + sizeof(tlv->typelength) + tlvlen;
 	while (feat_tlv_count < I40E_CEE_MAX_FEAT_TYPE) {
+		/* Reject a truncated sub-TLV header. */
+		if ((u8 *)sub_tlv + sizeof(sub_tlv->hdr) > tlv_end)
+			return;
 		typelength = ntohs(sub_tlv->hdr.typelen);
 		sublen = (u16)((typelength &
 				I40E_LLDP_TLV_LEN_MASK) >>
 				I40E_LLDP_TLV_LEN_SHIFT);
 		subtype = (u8)((typelength & I40E_LLDP_TLV_TYPE_MASK) >>
 				I40E_LLDP_TLV_TYPE_SHIFT);
+		/* Reject a truncated sub-TLV payload. */
+		if ((u8 *)sub_tlv + sizeof(sub_tlv->hdr.typelen) + sublen >
+		    tlv_end)
+			return;
 		switch (subtype) {
 		case I40E_CEE_SUBTYPE_PG_CFG:
+			if (sublen < feat_hdr_len + I40E_MAX_TRAFFIC_CLASS / 2 +
+			    I40E_MAX_TRAFFIC_CLASS +
+			    sizeof(dcbcfg->etscfg.maxtcs))
+				return;
 			i40e_parse_cee_pgcfg_tlv(sub_tlv, dcbcfg);
 			break;
 		case I40E_CEE_SUBTYPE_PFC_CFG:
+			if (sublen < feat_hdr_len +
+			    sizeof(dcbcfg->pfc.pfcenable) +
+			    sizeof(dcbcfg->pfc.pfccap))
+				return;
 			i40e_parse_cee_pfccfg_tlv(sub_tlv, dcbcfg);
 			break;
 		case I40E_CEE_SUBTYPE_APP_PRI:
-			i40e_parse_cee_app_tlv(sub_tlv, dcbcfg);
+			if (sublen < feat_hdr_len)
+				return;
+			i40e_parse_cee_app_tlv(sub_tlv, dcbcfg, feat_hdr_len);
 			break;
 		default:
 			return; /* Invalid Sub-type return */
